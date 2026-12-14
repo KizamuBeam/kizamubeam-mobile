@@ -29,12 +29,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
-
+      # The runner image has the Android SDK and NDK installed (ANDROID_HOME, ANDROID_NDK_LATEST_HOME)
       - name: Android NDK
         run: |
-          sdkmanager --install "ndk;27.2.12479018" "platforms;android-34" "build-tools;34.0.0" > /dev/null
-          echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          test -d "$ANDROID_NDK_LATEST_HOME"
+          echo "NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
 
       - uses: dtolnay/rust-toolchain@stable
         with:
