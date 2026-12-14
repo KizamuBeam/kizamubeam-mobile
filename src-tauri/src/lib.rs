@@ -102,6 +102,7 @@ pub fn run() {
 fn point_config_dir(app: &tauri::AppHandle) {
     #[cfg(target_os = "android")]
     {
+        use tauri::Manager;
         if let Ok(data) = app.path().app_data_dir() {
             let config = data.join("config");
             let _ = std::fs::create_dir_all(&config);
