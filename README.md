@@ -8,7 +8,7 @@ Work in progress. License: GPL-3.0-or-later.
 
 ## What works so far
 
-- **Control** (start screen): connect over Wi-Fi (Telnet or WebSocket, e.g. FluidNC), jog with 0.1/1/10/50 mm steps, homing, frame, start, pause/resume and stop. Jobs are computed by the desktop's own code.
+- **Control** (start screen): connect over Wi-Fi (Telnet or WebSocket, e.g. FluidNC), jog with 0.1/1/10/50 mm steps, homing, frame, start, pause/resume and stop. Jobs are computed by the desktop's own code. Or drive the laser through a computer running KizamuBeam in host mode (Laser › Remote control): search the network or enter its IP, pair with the 6-digit code, and the computer computes and runs the jobs.
 - **Design**: the desktop editor's canvas with select, text, rectangle and ellipse; text settings (font incl. Google Fonts through the desktop's font manager, size, bold, italic, alignment); layer chips, speed and power, all layer settings through the desktop's layer dialog; undo.
 - **Toolbox**: all generators of the core pack and installed extensions, with the desktop's generator dialog; installing extensions from the catalog.
 - **Projects**: new, open (`.kzb`, `.lbrn2` …), import images and vectors, templates. The current project is kept by the editor's autosave.
@@ -23,7 +23,7 @@ Not yet: USB (needs an Android USB plugin), saving as a file, recent projects, r
 | Phone UI | `src/` (views in `src/views/`), imports the desktop source as `@kb/…` (alias in `vite.config.ts`) |
 | Editor, model, G-code, plugins, generators | `kizamubeam/src/` (submodule) |
 | Machine link (streaming, WebSocket, Ruida) | crate `kizamubeam/src-tauri/link`, without the `serial` feature |
-| Tauri commands | `src-tauri/src/lib.rs` compiles the desktop's `machine.rs`, `native.rs`, `fluid.rs`, `fonts.rs`, `packs.rs`, `templates.rs` and `plugin_net.rs` with `#[path]`; `remote.rs`, `serial_transport.rs` and `agent.rs` here stand in for what the phone lacks. Android has no `HOME`, so `lib.rs` points the settings folder at the app's data folder |
+| Tauri commands | `src-tauri/src/lib.rs` compiles the desktop's `machine.rs`, `native.rs`, `fluid.rs`, `fonts.rs`, `packs.rs`, `templates.rs`, `plugin_net.rs` and `remote.rs` with `#[path]` (the phone uses only the client side of the remote control); `serial_transport.rs`, `sync.rs` and `agent.rs` here stand in for what the phone lacks. Android has no `HOME`, so `lib.rs` points the settings folder at the app's data folder |
 
 Nothing from the desktop app is copied. A change there reaches the phone when the submodule moves: the workflow **Update desktop core** opens a pull request every Monday (or when run by hand). Pull requests opened by that workflow do not start other workflows by themselves, so run **Android** on its branch by hand.
 

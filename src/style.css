@@ -126,3 +126,13 @@ dialog[open] { position: fixed !important; left: 8px !important; right: 8px !imp
 .btn.seg { min-width: 40px; padding: 0 8px; }
 .btn.seg[aria-pressed='true'] { border-color: var(--m-accent); background: var(--m-accent-soft); }
 .layer-sheet .srow { align-items: center; gap: 8px; }
+
+/* Pairing with a computer in host mode (device sheet) */
+.pair-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pair-row > span { flex: 1 1 100%; color: var(--muted, #9aa3b2); }
+/* The desktop's remote dialogs (search, pairing, job preview) on a phone */
+dialog.remote-discover, dialog.remote-pair, dialog.remote-confirm { max-height: calc(100dvh - 32px); overflow: auto; }
+dialog .remote-found-row { display: flex; gap: 8px; align-items: center; }
+dialog .remote-fp { word-break: break-all; }
+dialog .remote-preview { max-width: 100%; height: auto; }
+dialog .remote-code-input { font-size: 24px; letter-spacing: 6px; width: 100%; text-align: center; }

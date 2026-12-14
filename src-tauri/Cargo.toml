@@ -25,6 +25,10 @@ dirs = "7"
 fontdb = "0.23"
 reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "system-proxy"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+# Used by the desktop's remote.rs (remote control: pairing, TLS, finding hosts), same versions as there
+rcgen = { version = "0.14.10", default-features = false, features = ["ring"] }
+ring = "0.17"
+mdns-sd = { version = "0.21.7", default-features = false }
 # Shared with the desktop app (submodule ../kizamubeam): computing core and machine link
 kizamubeam-core = { path = "../kizamubeam/src-tauri/core" }
 # Without USB serial: the serialport crate has no Android backend
