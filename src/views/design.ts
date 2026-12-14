@@ -3,6 +3,8 @@ import type { Editor } from '@kb/editor';
 import type { Tool } from '@kb/editor/shared';
 import type { Obj } from '@kb/model';
 import { PALETTE } from '@kb/model';
+import { openLayerDialog } from '@kb/layerdialog';
+import { buildTextPanel } from './textPanel';
 import { h, icon, ICON, sheet } from '../ui';
 import type { View, ViewId } from '../shell';
 
@@ -20,6 +22,8 @@ export function buildDesign(ed: Editor, go: (id: ViewId) => void): View {
   const speed = slider('Geschwindigkeit', 'mm/min', 100, 12000, 100);
   const power = slider('Leistung', '%', 0, 100, 1);
   const passes = h('span', { class: 'muted' });
+  const text = buildTextPanel(ed);
+  const allSettings = h('button', { class: 'btn small', onclick: () => openLayerDialog(ed, ed.currentLayer) }, 'Alle Einstellungen …');
 
   const layer = () => ed.layer(ed.currentLayer);
   const setLayer = (patch: { speed?: number; power?: number }) => {
@@ -51,6 +55,10 @@ export function buildDesign(ed: Editor, go: (id: ViewId) => void): View {
     power.input.value = String(l.power);
     power.out.textContent = `${l.power} %`;
     passes.textContent = `Modus: ${l.mode} · Durchgänge ${l.passes}`;
+    // Text settings while texts are selected or the text tool is active
+    const showText = ed.tool === 'text' || ed.selTexts().length > 0;
+    text.el.hidden = !showText;
+    if (showText) text.refresh();
   };
   ed.on((w) => (w === 'sel' || w === 'tool' || w === 'doc') && refresh());
 
@@ -89,7 +97,7 @@ export function buildDesign(ed: Editor, go: (id: ViewId) => void): View {
       ...tools,
       h('button', { class: 'tool', onclick: () => go('toolbox') }, icon(ICON.grid), 'Werkzeuge'),
     ),
-    h('section', { class: 'layer-sheet', 'aria-label': 'Layer' }, chips, speed.el, power.el, passes),
+    h('section', { class: 'layer-sheet', 'aria-label': 'Layer und Text' }, text.el, chips, speed.el, power.el, h('div', { class: 'srow' }, passes, allSettings)),
   );
   let first = true;
   return {
