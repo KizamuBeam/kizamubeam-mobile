@@ -3,6 +3,7 @@
 import type { Editor } from '@kb/editor';
 import { applyProjectText, importBytes } from '@kb/files';
 import { confirmAsync } from '@kb/confirmDialog';
+import { openTemplateLibrary } from '@kb/templateDialogs';
 import { h, icon, ICON, pickFile, toast } from '../ui';
 import type { View, ViewId } from '../shell';
 
@@ -45,6 +46,7 @@ export function buildProjects(ed: Editor, go: (id: ViewId) => void): View {
         action('Öffnen', ICON.open, () => void open()),
         action('Importieren', ICON.image, () => void importFile()),
       ),
+      h('button', { class: 'btn wide', onclick: () => (go('design'), void openTemplateLibrary(ed)) }, 'Vorlagen …'),
       h('p', { class: 'muted' }, 'Das aktuelle Projekt wird automatisch gesichert. Speichern als Datei, zuletzt benutzte Projekte und „Vom Desktop empfangen“ folgen.'),
     ),
   );

@@ -4,6 +4,8 @@ import type { Editor } from '@kb/editor';
 import { onToolsChanged, pluginGenerators } from '@kb/plugins/registry';
 import { coreGenerators } from '@kb/plugins/core';
 import { openGenerator } from '@kb/generators/run';
+import { openPacksDialog } from '@kb/packsDialog';
+import { ensurePacks, onPacksChanged } from '@kb/packs';
 import { h, icon, ICON } from '../ui';
 import type { View, ViewId } from '../shell';
 
@@ -32,6 +34,8 @@ export function buildToolbox(ed: Editor, go: (id: ViewId) => void): View {
   };
   search.oninput = render;
   onToolsChanged(render);
+  onPacksChanged(render);
+  void ensurePacks().then(render);
   const el = h('section', { class: 'view toolbox' },
     h('header', { class: 'top' },
       h('div', { class: 'row' },
@@ -39,7 +43,11 @@ export function buildToolbox(ed: Editor, go: (id: ViewId) => void): View {
         h('h1', {}, 'Werkzeugkasten'),
       ),
     ),
-    h('div', { class: 'pad' }, search, grid),
+    h('div', { class: 'pad' },
+      search,
+      grid,
+      h('button', { class: 'btn wide', onclick: () => void openPacksDialog(ed.doc) }, 'Erweiterungen installieren …'),
+    ),
   );
   return { el, show: render };
 }
