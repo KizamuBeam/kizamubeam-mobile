@@ -1,7 +1,9 @@
 //! KizamuBeam Mobile backend. The Tauri commands for the machine, the native G-code/raster core and FluidNC
 //! uploads are the desktop's own source files (submodule ../kizamubeam), compiled here unchanged with #[path], so
 //! the phone and the desktop always send the same thing to the laser. Only what the phone lacks is stubbed:
-//! remote-control hosting (remote.rs) and USB serial (serial_transport.rs); agent.rs only names the settings folder.
+//! USB serial (serial_transport.rs); agent.rs only names the settings folder, sync.rs only names the phone.
+//! remote.rs is the desktop's remote control: the phone uses its client side to drive a laser through a computer
+//! in host mode; it never switches host mode on itself.
 
 mod agent;
 #[path = "../../kizamubeam/src-tauri/src/fluid.rs"]
@@ -16,8 +18,12 @@ mod native;
 mod packs;
 #[path = "../../kizamubeam/src-tauri/src/plugin_net.rs"]
 mod plugin_net;
+// Host commands stay unregistered: the phone is only a client
+#[allow(dead_code)]
+#[path = "../../kizamubeam/src-tauri/src/remote.rs"]
 mod remote;
 mod serial_transport;
+mod sync;
 #[path = "../../kizamubeam/src-tauri/src/templates.rs"]
 mod templates;
 
@@ -29,8 +35,12 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .manage(machine::Machine::default())
         .manage(std::sync::Arc::new(native::Native::default()))
+        .manage(remote::Remote::default())
         .setup(|app| {
+            use tauri::Manager;
             point_config_dir(app.handle());
+            // Host mode is off on the phone, so this only gives the client its window for events
+            remote::start(app.handle(), &app.state::<remote::Remote>());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -72,6 +82,16 @@ pub fn run() {
             templates::template_delete,
             templates::template_open_folder,
             plugin_net::plugin_fetch,
+            remote::remote_connect,
+            remote::remote_disconnect,
+            remote::remote_request,
+            remote::remote_pair_begin,
+            remote::remote_pair_finish,
+            remote::remote_pair_cancel,
+            remote::remote_paired,
+            remote::remote_discover,
+            remote::remote_forget,
+            sync::sync_machine_name,
         ])
         .run(tauri::generate_context!())
         .expect("error while running KizamuBeam Mobile");
@@ -82,7 +102,6 @@ pub fn run() {
 fn point_config_dir(app: &tauri::AppHandle) {
     #[cfg(target_os = "android")]
     {
-        use tauri::Manager;
         if let Ok(data) = app.path().app_data_dir() {
             let config = data.join("config");
             let _ = std::fs::create_dir_all(&config);
