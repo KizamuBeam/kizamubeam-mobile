@@ -1,0 +1,4 @@
+[submodule "kizamubeam"]
+	path = kizamubeam
+	url = https://github.com/KizamuBeam/kizamubeam.git
+	branch = main

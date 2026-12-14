@@ -1,0 +1,23 @@
+{
+  "name": "kizamubeam-mobile",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "setup": "git submodule update --init && cd kizamubeam && npm ci && node scripts/build-core-plugins.mjs",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "tauri": "tauri",
+    "android:dev": "tauri android dev",
+    "android:build": "tauri android build --apk"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.12.4"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.3",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  }
+}
