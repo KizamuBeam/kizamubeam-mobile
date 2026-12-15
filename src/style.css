@@ -136,3 +136,11 @@ dialog .remote-found-row { display: flex; gap: 8px; align-items: center; }
 dialog .remote-fp { word-break: break-all; }
 dialog .remote-preview { max-width: 100%; height: auto; }
 dialog .remote-code-input { font-size: 24px; letter-spacing: 6px; width: 100%; text-align: center; }
+
+/* Desktop dialogs on a phone: buttons stay reachable at the bottom while the content scrolls */
+dialog[open] .dialog-buttons { position: sticky; bottom: -1px; z-index: 1; background: inherit; padding-block: 8px; margin-bottom: 0; flex-wrap: wrap; }
+/* Extensions: categories, list and details one below the other instead of three columns */
+.packs-dialog .pack-workspace { grid-template-columns: 1fr; min-height: 0; }
+.packs-dialog .pack-categories { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+.packs-dialog .pack-details { border-left: 0; border-top: 1px solid var(--line); }
+.packs-dialog .pack-list { max-height: none; }
