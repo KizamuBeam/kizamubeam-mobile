@@ -34,6 +34,7 @@ export const ICON = {
   undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  save: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
 };
 
 let toastTimer = 0;
@@ -52,15 +53,21 @@ export function toast(msg: string, error = false) {
 }
 
 /** Bottom sheet over the current view; returns a function that closes it */
-export function sheet(title: string, ...content: Node[]): () => void {
-  const close = () => backdrop.remove();
+export function sheet(title: string, ...content: (Node | { onClose: () => void })[]): () => void {
+  const opts = content.find((c): c is { onClose: () => void } => !(c instanceof Node));
+  const nodes = content.filter((c): c is Node => c instanceof Node);
+  const close = () => {
+    if (!backdrop.isConnected) return;
+    backdrop.remove();
+    opts?.onClose();
+  };
   const backdrop = h(
     'div',
     { class: 'backdrop', onclick: (e: Event) => e.target === backdrop && close() },
     h('section', { class: 'sheet', role: 'dialog', 'aria-label': title },
       h('div', { class: 'grip' }),
       h('div', { class: 'sheet-head' }, h('h2', {}, title), h('button', { class: 'btn small', onclick: close }, 'Fertig')),
-      ...content,
+      ...nodes,
     ),
   );
   document.body.append(backdrop);
