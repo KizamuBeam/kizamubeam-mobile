@@ -6,6 +6,7 @@
 //! in host mode; it never switches host mode on itself.
 
 mod agent;
+mod files;
 #[path = "../../kizamubeam/src-tauri/src/fluid.rs"]
 mod fluid;
 #[path = "../../kizamubeam/src-tauri/src/fonts.rs"]
@@ -33,6 +34,7 @@ use kizamubeam_link::{ruida_link, stream, ws};
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_fs::init())
         .manage(machine::Machine::default())
         .manage(std::sync::Arc::new(native::Native::default()))
         .manage(remote::Remote::default())
@@ -82,6 +84,9 @@ pub fn run() {
             templates::template_delete,
             templates::template_open_folder,
             plugin_net::plugin_fetch,
+            files::save_text_file,
+            files::write_text_file,
+            files::save_binary_file,
             remote::remote_connect,
             remote::remote_disconnect,
             remote::remote_request,

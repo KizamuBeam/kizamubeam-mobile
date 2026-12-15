@@ -5,6 +5,7 @@ import type { Obj } from '@kb/model';
 import { PALETTE } from '@kb/model';
 import { openLayerDialog } from '@kb/layerdialog';
 import { buildTextPanel } from './textPanel';
+import { saveMobile } from '../save';
 import { h, icon, ICON, sheet } from '../ui';
 import type { View, ViewId } from '../shell';
 
@@ -87,6 +88,7 @@ export function buildDesign(ed: Editor, go: (id: ViewId) => void): View {
     h('header', { class: 'top' },
       h('h1', {}, 'Gestalten'),
       h('div', { class: 'row' },
+        h('button', { class: 'icbtn', 'aria-label': 'Speichern', onclick: () => void saveMobile(ed) }, icon(ICON.save, 20)),
         h('button', { class: 'icbtn', 'aria-label': 'Rückgängig', onclick: () => ed.doUndo() }, icon(ICON.undo, 20)),
         h('button', { class: 'icbtn', 'aria-label': 'Auswahl löschen', onclick: () => ed.deleteSel() }, icon(ICON.trash, 20)),
         h('button', { class: 'icbtn', 'aria-label': 'Ganze Arbeitsfläche zeigen', onclick: () => ed.zoomPage() }, icon(ICON.fit, 20)),
